@@ -1,0 +1,48 @@
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+#define usuario "N1234" 
+#define senha "1234"
+#define tentativas 3
+
+int login()
+{
+    char RA [20];
+    char senha1 [20];
+    int chances = 0;
+    
+    while(chances < tentativas){
+        printf("Digite seu RA: \n");
+        scanf("%s", RA);
+        printf("%s, Digite sua senha: \n", RA);
+        scanf("%s", senha1);
+        
+        //senha1 apenas para diferenciar - //strcmp = comparação de strings 
+        if (strcmp(RA, usuario) == 0 && strcmp(senha1, senha) == 0) { 
+           printf("Login efetuado!\n");           
+          
+           return 0;
+           
+    }   else{
+            printf("Sua senha ou usuário estão incorretos!\n");
+            
+        }
+        if(chances < tentativas){
+            chances ++;
+            printf ("Você tem %d tentativas restantes!\n", tentativas - chances);
+        }
+    }
+        return 1;
+}
+int main(){
+    
+    if(login()!= 0){
+        return 1;
+    }
+    system("cls");  // comando para limpar a tela do terminal
+    
+    printf("Seja bem vindo(a)");
+return 0;    
+}    
+    
